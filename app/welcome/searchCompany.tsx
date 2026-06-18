@@ -90,11 +90,12 @@ export function SearchCompany({symbol}: {symbol: string}) {
         <div className="p-2">
           <img src={companyProfile?.logo} height={50} width={50} />
           <p className="text-xl font-semibold">{companyProfile?.name} ( {companyProfile?.ticker} )</p>
+          <br />
+          <p className="text-xl font-semibold">${stockInfo?.c}</p>
           <p className="text-sm">Exchange: {companyProfile?.exchange}</p>
         </div>
 
         <div className="bg-white border p-2 my-5">
-          <p>Current Price <span className="ml-3 text-lg font-semibold">${stockInfo?.c}</span></p>
           <p>Day High <span className="ml-10 text-lg font-semibold">${stockInfo?.h}</span></p>
           <p>Day Low <span className="ml-11 text-lg font-semibold">${stockInfo?.l}</span></p>
         </div>
@@ -102,24 +103,24 @@ export function SearchCompany({symbol}: {symbol: string}) {
         <div className="flex flex-col md:flex-row justify-between">
           <div className="bg-white border md:px-20 py-5 my-5">
             <p className="font-medium">5 Day Return</p>  
-            <p className={`text-lg font-semibold ${returnColor(metrics?.["5DayPriceReturnDaily"])}`}>{metrics?.["5DayPriceReturnDaily"]}</p>
+            <p className={`text-lg font-semibold ${returnColor(metrics?.["5DayPriceReturnDaily"])}`}>{metrics?.["5DayPriceReturnDaily"]?.toFixed(2)}%</p>
           </div>
           <div className="bg-white border md:px-20 py-5 my-5">
               <p className="font-medium">13 Weeks Return</p>
-              <p className={`text-lg font-semibold ${returnColor(metrics?.["13WeekPriceReturnDaily"])}`}>{metrics?.["13WeekPriceReturnDaily"]}%</p>
+              <p className={`text-lg font-semibold ${returnColor(metrics?.["13WeekPriceReturnDaily"])}`}>{metrics?.["13WeekPriceReturnDaily"]?.toFixed(2)}%</p>
           </div>
           <div className="bg-white border md:px-20 py-5 my-5">
             <p className="font-medium">52 Weeks Return</p>
-            <p className={`text-lg font-semibold ${returnColor(metrics?.["52WeekPriceReturnDaily"])}`}>{metrics?.["52WeekPriceReturnDaily"]}%</p>
+            <p className={`text-lg font-semibold ${returnColor(metrics?.["52WeekPriceReturnDaily"])}`}>{metrics?.["52WeekPriceReturnDaily"]?.toFixed(2)}%</p>
           </div>
           <div className="bg-white border md:px-20 py-5 my-5">
             <p className="font-medium">YTD Return</p>
-            <p className={`text-lg font-semibold ${returnColor(metrics?.yearToDatePriceReturnDaily)}`}>{metrics?.yearToDatePriceReturnDaily}%</p>
+            <p className={`text-lg font-semibold ${returnColor(metrics?.yearToDatePriceReturnDaily)}`}>{metrics?.yearToDatePriceReturnDaily?.toFixed(2)}%</p>
           </div>
         </div>
 
         <div className="my-5">
-          <p className="text-lg font-semibold mb-2">Buy | Hold | Sell - Feedback</p>
+          <p className="text-lg font-semibold mb-2">Analyst Recommendations</p>
           <Table className="bg-white border">
             <TableHeader>
               <TableRow>
